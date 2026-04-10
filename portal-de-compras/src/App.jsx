@@ -1,36 +1,28 @@
-import { useEffect, useState } from 'react';
-import api from './services/api';
-import ProductCard from './components/ProductCard';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import Home from './pages/Home';
+import ProductDetails from './pages/ProductDetails';
+import Cart from './pages/Cart';
+import { CartProvider } from './context/CartContext';
 
 function App() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true); // UX: Indicador de loading
-
-  useEffect(() => {
-    api.get('/products')
-      .then(res => {
-        setProducts(res.data);
-        setLoading(false);
-      })
-      .catch(err => console.error("Erro ao buscar produtos", err));
-  }, []);
-
-  if (loading) return <div>Carregando produtos...</div>;
-
   return (
-    <div>
-    <Header />
-      
-      <main className="product-grid">
-        {products.map(product => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </main>
-      <Footer />
-    </div>
-    
+    <CartProvider>
+      <Router>
+        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+          <Header />
+          <main style={{ flexGrow: 1 }}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/product/:id" element={<ProductDetails />} />
+              <Route path="/cart" element={<Cart />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </CartProvider>
   );
 }
 

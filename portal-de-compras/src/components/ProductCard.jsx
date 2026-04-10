@@ -1,16 +1,21 @@
+import { Link } from 'react-router-dom';
+
 export default function ProductCard({ product }) {
-  // Formatador de moeda (Requisito 4)
   const priceBRL = new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL',
-  }).format(product.price * 5.20); // Multipliquei por 5.20 pra simular conversão de USD para BRL
+  }).format(product.price * 5.20);
 
   return (
     <div className="product-card">
-      <img src={product.image} alt={product.title} style={{ width: '100px' }} />
-      <h3>{product.title}</h3>
-      <p>{priceBRL}</p>
-      <button>Ver Detalhes</button>
+      <img src={product.thumbnail} alt={product.title} />
+      <div style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+        <h3>{product.title}</h3>
+        <p className="price">{priceBRL}</p>
+      </div>
+      <Link to={`/product/${product.id}`} className="btn-outline" style={{ display: 'block', textAlign: 'center', padding: '0.8rem', borderRadius: '8px', fontWeight: '600', marginTop: '1rem', transition: 'all 0.2s' }}>
+        Ver Detalhes
+      </Link>
     </div>
   );
 }

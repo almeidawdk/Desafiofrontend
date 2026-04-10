@@ -1,16 +1,50 @@
-# React + Vite
+# 🛒 Lara Store - Portal de Compras
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Lara Store** é um e-commerce desenvolvido com React e Vite, consumindo dados da [Fake Store API](https://fakestoreapi.com/). Este projeto demonstra a implementação de funcionalidades essenciais de uma loja virtual, focado em organização, navegação fluída e gerenciamento de estado global.
 
-Currently, two official plugins are available:
+## 🚀 Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Listagem de Produtos:** Grid responsivo dos produtos disponíveis.
+- **Página de Detalhes:** Roteamento dinâmico para visualização das características de cada item.
+- **Busca e Filtros:** 
+  - Pesquisa em tempo real com Debounce (a busca evita sobrecarregar a interface a cada nova letra).
+  - Filtragem local via Sidebar por Categorias dinâmicas vindas da API.
+- **Carrinho de Compras:** 
+  - Adição de produtos utilizando a Context API.
+  - Formatação e cálculo do preço base em BRL (R$).
+  - **Persistência (Local Storage):** carrinho e tema não são perdidos ao dar F5 na página.
+- **UI/UX Moderno:**
+  - Animações refinadas entre as trocas de rotas graças ao *Framer Motion*.
+  - Alternância de *Tema (Dark/Light Mode)* pelo Header.
 
-## React Compiler
+## 🛠️ Tecnologias Utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **[React]**: Interface componentizada.
+- **[Vite]**: Inicialização e Build ultrarápido.
+- **[React Router DOM]**: Rotas e Linkagem SPA (Single Page Application).
+- **[Axios]**: Centralização e facilidade das requisições via Fetch na Fake API.
+- **[Context API]**: Distribuição e escuta global da "Store" do Carrinho e do status dos itens de forma orgânica à stack do React.
+- **[Framer Motion]**: Micro-Animações de entrada nas *Pages*.
+- **[Use-Debounce]**: Utilitário robusto de timeout nativo em componentes.
 
-## Expanding the ESLint configuration
+## 📦 Como rodar o projeto localmente
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Siga estreitamente as instruções para iniciar o sistema na sua máquina:
+
+1. **Navegue até o diretório do frontend:**
+   ```bash
+   cd portal-de-compras
+   ```
+
+2. **Instale os pacotes (node_modules):**
+   ```bash
+   npm install
+   ```
+
+3. **Inicie o servidor de desenvolvimento:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Acesse:**
+   O terminal exibirá um link (por exemplo `http://localhost:5173/`). Abra e utilize todas as funcionalidades descritas!

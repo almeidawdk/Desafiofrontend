@@ -1,31 +1,54 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
+import { useLocalStorage } from '../hooks/useLocalStorage';
+import { ShoppingCart, Store, Sun, Moon } from 'lucide-react';
 
 export default function Header() {
+  const { totalItems } = useCart();
+  const [theme, setTheme] = useLocalStorage('theme', 'light');
+  const location = useLocation();
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
+
   return (
-    <header style={headerStyle}>
-      <div style={logoStyle}>🛒 Lara Store</div>
-      <nav>
-        <ul style={menuStyle}>
-          <li><a href="/" style={linkStyle}>Início</a></li>
-          <li><a href="#categorias" style={linkStyle}>Categorias</a></li>
-          <li><a href="#carrinho" style={linkStyle}>Carrinho (0)</a></li>
-        </ul>
-      </nav>
+    <header className="glass-header">
+      <div className="container header-content">
+        <Link to="/" className="logo">
+          <Store size={28} />
+          Lara Store
+        </Link>
+        <nav>
+          <ul className="nav-links">
+            <li><Link to="/">Início</Link></li>
+            <li>
+              {location.pathname === '/' ? (
+                <a href="#categorias">Categorias</a>
+              ) : (
+                <Link to="/#categorias">Categorias</Link>
+              )}
+            </li>
+            <li style={{ padding: '0 8px' }}>
+              <Link to="/cart" className="cart-link">
+                <ShoppingCart size={20} />
+                <span>Carrinho</span>
+                {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
+              </Link>
+            </li>
+            <li>
+              <button onClick={toggleTheme} className="btn-icon" title="Alternar Tema">
+                {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
   );
 }
-
-// Estilos rápidos (você pode mover para o CSS depois)
-const headerStyle = {
-  display: 'flex',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  padding: '1rem 2rem',
-  backgroundColor: '#20232a',
-  color: 'white',
-  boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
-};
-
-const logoStyle = { fontSize: '1.5rem', fontWeight: 'bold' };
-const menuStyle = { display: 'flex', listStyle: 'none', gap: '20px' };
-const linkStyle = { color: 'white', textDecoration: 'none' };
